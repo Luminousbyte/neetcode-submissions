@@ -1,0 +1,17 @@
+class Solution:
+    def searchInsert(self, nums: List[int], target: int) -> int:
+        l, r = 0, len(nums)-1
+        if target > nums[r]:
+            return len(nums)
+        if target < nums[l]:
+            return 0
+        
+        while l < r:
+            mid = l + (r-l)//2
+            if target > nums[mid]:
+                l = mid + 1
+            elif target < nums[mid]:
+                r = mid
+            else:
+                return mid
+        return l
